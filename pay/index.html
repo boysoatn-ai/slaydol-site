@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hisobni to‘ldirish — Slayd Ol</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#070A1C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563EB'/%3E%3Crect x='14' y='18' width='36' height='24' rx='5' fill='none' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Unbounded:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0E1430;--ink-2:#3B4568;--mute:#6B7390;--line:#E1E5F0;--bg:#F3F5FB;--card:#fff;--blue:#2563EB;--violet:#6C4DFF;
+  --teal:#11B5C8;--green:#16A34A;--red:#C62828;--warn-bg:#FFF6DF;--warn-ink:#7A4E00;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;font-size:16px;min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--blue)}
+header{background:#fff;border-bottom:1px solid var(--line)}
+header .in{max-width:520px;margin:0 auto;padding:14px 16px;display:flex;align-items:center;gap:10px}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Unbounded',sans-serif;font-weight:700;font-size:18px;color:var(--ink);text-decoration:none}
+.mark{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#7C5CFF,#2563EB 52%,#1FC8DB);display:flex;align-items:center;justify-content:center}
+.logo b{color:#D08A1E;font-weight:700}
+.secure{margin-left:auto;font-size:13px;font-weight:700;color:var(--mute);white-space:nowrap}
+main{flex:1;width:100%;max-width:520px;margin:0 auto;padding:20px 16px 32px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px 18px;box-shadow:0 10px 30px rgba(14,20,48,.06)}
+h1{font-family:'Unbounded',sans-serif;font-weight:700;font-size:21px;line-height:1.2;margin-bottom:6px}
+.who{color:var(--ink-2);font-size:15px;margin-bottom:16px}
+.who b{color:var(--ink)}
+.note{background:var(--warn-bg);color:var(--warn-ink);border-radius:12px;padding:11px 13px;font-size:15px;font-weight:600;margin-bottom:16px}
+label{display:block;font-weight:800;font-size:14px;margin-bottom:8px}
+.amount{display:flex;align-items:center;border:2px solid var(--line);border-radius:14px;padding:0 14px;background:#fff;transition:border-color .15s}
+.amount:focus-within{border-color:var(--blue)}
+.amount input{flex:1;min-width:0;border:0;outline:0;font:inherit;font-weight:800;font-size:24px;padding:13px 0;color:var(--ink);background:transparent;font-variant-numeric:tabular-nums}
+.amount span{color:var(--mute);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.chip{border:1.5px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-weight:700;font-size:14px;border-radius:999px;padding:8px 13px;cursor:pointer}
+.chip.on{border-color:var(--blue);background:#EEF3FF;color:var(--blue)}
+.chip.due{border-color:#F0C660;background:var(--warn-bg);color:var(--warn-ink)}
+.err{color:var(--red);font-size:14px;font-weight:700;min-height:20px;margin:6px 0 4px}
+.methods{display:grid;gap:10px;margin-top:8px}
+.m{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;border-radius:14px;border:0;cursor:pointer;font:inherit;font-weight:800;font-size:17px;padding:10px 16px;color:#fff;text-align:left;transition:transform .12s,opacity .12s}
+.m:active{transform:translateY(1px)}
+.m[disabled]{opacity:.55;cursor:default}
+.m small{display:block;font-weight:600;font-size:13px;opacity:.9}
+.m .dot{flex:none;width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:17px}
+.m.click{background:#1463F3}
+.m.payme{background:#0FA9B8}
+.m.cardm{background:#fff;color:var(--ink);border:2px solid var(--line)}
+.m.cardm .dot{background:#F1F3F9}
+.m .go{margin-left:auto;font-size:20px;opacity:.85}
+.foot{color:var(--mute);font-size:14px;margin-top:16px}
+.steps{counter-reset:s;display:grid;gap:12px;margin:14px 0 6px}
+.step{position:relative;padding-left:38px;font-size:15px;color:var(--ink-2)}
+.step::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:#EEF3FF;color:var(--blue);font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+.copy{display:flex;align-items:center;gap:10px;border:2px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:6px;background:#FAFBFE}
+.step .copy{margin-left:-38px;margin-top:10px}
+.step .copy+div{margin-left:-38px}
+.copy code{flex:1;min-width:0;font:inherit;font-weight:800;font-size:clamp(15px,4.6vw,19px);color:var(--ink);letter-spacing:.02em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.copy button{flex:none;border:0;border-radius:9px;background:var(--blue);color:#fff;font:inherit;font-weight:800;font-size:13px;padding:8px 11px;cursor:pointer}
+.copy button.ok{background:var(--green)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border-radius:14px;border:0;cursor:pointer;font:inherit;font-weight:800;font-size:16px;color:#fff;background:linear-gradient(135deg,#7C5CFF,#2563EB 55%,#1FC8DB);text-decoration:none;margin-top:16px}
+.link{display:block;width:100%;background:none;border:0;color:var(--blue);font:inherit;font-weight:700;font-size:15px;cursor:pointer;margin-top:12px;text-align:center}
+.center{text-align:center}
+.big{font-size:40px;line-height:1;margin-bottom:10px}
+.sk{height:16px;border-radius:8px;background:linear-gradient(90deg,#ECEFF6,#F7F8FC,#ECEFF6);background-size:200% 100%;animation:sk 1.2s infinite linear;margin-bottom:12px}
+@keyframes sk{to{background-position:-200% 0}}
+footer{max-width:520px;margin:0 auto;padding:0 16px 22px;color:var(--mute);font-size:13px;text-align:center}
+footer a{color:var(--mute)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.sk{animation:none}.m{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <a class="logo" href="/"><span class="mark"><svg width="18" height="18" viewBox="0 0 34 34" aria-hidden="true"><rect x="3" y="5" width="28" height="19" rx="4" fill="none" stroke="#fff" stroke-width="3"/><rect x="9" y="15" width="4" height="5" rx="1" fill="#fff"/><rect x="15" y="12" width="4" height="8" rx="1" fill="#fff"/><rect x="21" y="9" width="4" height="11" rx="1" fill="#fff"/></svg></span><span>Slayd <b>Ol</b></span></a>
+  <span class="secure" id="t-secure">🔒 Xavfsiz to‘lov</span>
+</div></header>
+
+<main>
+  <!-- yuklanmoqda -->
+  <section class="card" id="v-load" aria-busy="true">
+    <div class="sk" style="width:60%;height:24px"></div><div class="sk" style="width:80%"></div>
+    <div class="sk" style="height:56px;margin-top:18px"></div><div class="sk" style="height:58px"></div><div class="sk" style="height:58px"></div>
+  </section>
+
+  <!-- xato / havola yo'q -->
+  <section class="card center" id="v-msg" hidden>
+    <div class="big" id="msg-ico">🔗</div>
+    <h1 id="msg-title"></h1>
+    <p class="who" id="msg-text" style="margin-top:8px"></p>
+    <a class="btn" id="msg-bot" href="https://t.me/slaydol_bot"></a>
+    <button class="link" id="msg-retry" hidden></button>
+  </section>
+
+  <!-- summa va usul -->
+  <section class="card" id="v-pay" hidden>
+    <h1 id="t-title">Hisobni to‘ldirish</h1>
+    <p class="who" id="who"></p>
+    <div class="note" id="due" hidden></div>
+    <label for="amt" id="t-amount">Summa</label>
+    <div class="amount"><input id="amt" inputmode="numeric" autocomplete="off" aria-describedby="err"><span id="t-som">so‘m</span></div>
+    <div class="chips" id="chips"></div>
+    <div class="err" id="err" role="alert"></div>
+    <div class="methods" id="methods"></div>
+    <p class="foot" id="t-foot"></p>
+  </section>
+
+  <!-- karta rekvizitlari -->
+  <section class="card" id="v-card" hidden>
+    <h1 id="t-card-title">Karta orqali to‘lov</h1>
+    <div class="steps">
+      <div class="step"><span id="t-c1">Shu kartaga o‘tkazing:</span>
+        <div class="copy"><code id="c-num"></code><button type="button" data-copy="c-num"></button></div>
+        <div style="margin-top:6px;font-weight:700;color:var(--ink)" id="c-holder"></div></div>
+      <div class="step"><span id="t-c2">Aynan shu summani:</span>
+        <div class="copy"><code id="c-sum"></code><button type="button" data-copy="c-sum"></button></div>
+        <div style="margin-top:6px;font-size:14px" id="t-c2n"></div></div>
+      <div class="step" id="t-c3"></div>
+    </div>
+    <a class="btn" id="c-bot" href="https://t.me/slaydol_bot"></a>
+    <button class="link" id="c-back"></button>
+  </section>
+</main>
+
+<footer><span id="t-f1">To‘lovlar Click va Payme orqali qabul qilinadi.</span> · <a href="/oferta.html" id="t-f2">Oferta</a></footer>
+
+<script>
+(function () {
+  "use strict";
+  var API = "https://slaydol-api.doribekaptekayev.workers.dev/api/t/view";
+  var BOT = "slaydol_bot";
+  var Q = new URLSearchParams(location.search);
+  var TOKEN = (Q.get("t") || "").trim();
+  var S = null;                                   // load javobi
+  var lang = (Q.get("l") || (navigator.language || "uz")).slice(0, 2) === "ru" ? "ru" : "uz";
+
+  var L = {
+    uz: {title: "Hisobni to‘ldirish", secure: "🔒 Xavfsiz to‘lov", who: "Hisob: {name} · Balans: {bal}", amount: "Summa", som: "so‘m",
+      due: "Kutilayotgan buyurtmangiz uchun yana {sum} kerak.", dueChip: "Kerakli: {sum}",
+      click: "Click orqali", clickS: "Click ilovasi yoki sayti ochiladi", payme: "Payme orqali", paymeS: "Payme sahifasi ochiladi",
+      card: "Karta orqali o‘tkazma", cardS: "Chek bilan, 5–30 daqiqada tasdiqlanadi",
+      foot: "To‘lovdan keyin pul hisobingizga avtomatik tushadi va bot sizga yozadi. Shundan so‘ng Telegram’ga qayting.",
+      errRange: "Summa {min}dan {max}gacha bo‘lishi kerak.", errNet: "Server javob bermadi. Internetni tekshirib, qayta urinib ko‘ring.",
+      errRate: "Juda ko‘p urinish. Birozdan keyin qayta urinib ko‘ring.", wait: "Ochilmoqda…",
+      noTitle: "To‘lov sahifasi botdan ochiladi", noText: "Botda «💳 Hisobni to‘ldirish» ni bosing, summani tanlang va «Saytda to‘lash» tugmasi orqali shu sahifaga qayting.",
+      oldTitle: "Havola eskirgan", oldText: "Xavfsizlik uchun havola 48 soat ishlaydi. Botga qaytib, «💳 Hisobni to‘ldirish» ni qayta bosing.",
+      netTitle: "Sahifa yuklanmadi", openBot: "Botni ochish", retry: "Qayta urinish",
+      noneTitle: "To‘lov usuli hozircha yo‘q", noneText: "Botga qaytib, Telegram Stars bilan to‘lang yoki adminga yozing.",
+      cardTitle: "Karta orqali to‘lov", c1: "Shu kartaga o‘tkazing:", c2: "Aynan shu summani:",
+      c2n: "Oxirgi raqamlarni o‘zgartirmang: ular orqali to‘lovingizni taniymiz. Hammasi hisobingizga tushadi.",
+      c3: "To‘lagach, chek skrinshotini botga yuboring. Bot sizga hozir eslatma yozdi.",
+      toBot: "Botga qaytish va chekni yuborish", back: "← Boshqa usulni tanlash", copy: "Nusxa", copied: "Olindi ✓",
+      f1: "To‘lovlar Click va Payme orqali qabul qilinadi.", f2: "Oferta"},
+    ru: {title: "Пополнение баланса", secure: "🔒 Безопасная оплата", who: "Счёт: {name} · Баланс: {bal}", amount: "Сумма", som: "сум",
+      due: "Для ожидающего заказа не хватает {sum}.", dueChip: "Нужно: {sum}",
+      click: "Через Click", clickS: "Откроется приложение или сайт Click", payme: "Через Payme", paymeS: "Откроется страница Payme",
+      card: "Переводом на карту", cardS: "С чеком, подтверждение за 5–30 минут",
+      foot: "После оплаты деньги поступят на счёт автоматически, бот вам напишет. Затем вернитесь в Telegram.",
+      errRange: "Сумма должна быть от {min} до {max}.", errNet: "Сервер не ответил. Проверьте интернет и попробуйте ещё раз.",
+      errRate: "Слишком много попыток. Попробуйте чуть позже.", wait: "Открываем…",
+      noTitle: "Страница оплаты открывается из бота", noText: "В боте нажмите «💳 Пополнить баланс», выберите сумму и вернитесь сюда по кнопке «Оплатить на сайте».",
+      oldTitle: "Ссылка устарела", oldText: "Для безопасности ссылка работает 48 часов. Вернитесь в бот и снова нажмите «💳 Пополнить баланс».",
+      netTitle: "Страница не загрузилась", openBot: "Открыть бот", retry: "Повторить",
+      noneTitle: "Способы оплаты пока недоступны", noneText: "Вернитесь в бот и оплатите через Telegram Stars или напишите администратору.",
+      cardTitle: "Оплата переводом на карту", c1: "Переведите на эту карту:", c2: "Ровно эту сумму:",
+      c2n: "Не меняйте последние цифры: по ним мы узнаём ваш платёж. Вся сумма поступит на счёт.",
+      c3: "После оплаты пришлите скриншот чека в бот. Бот только что написал вам напоминание.",
+      toBot: "Вернуться в бот и отправить чек", back: "← Выбрать другой способ", copy: "Копировать", copied: "Готово ✓",
+      f1: "Платежи принимаются через Click и Payme.", f2: "Оферта"}
+  };
+
+  function $(id) { return document.getElementById(id); }
+  function t(k, v) { var s = (L[lang] || L.uz)[k] || ""; for (var x in (v || {})) s = s.replace("{" + x + "}", v[x]); return s; }
+  function fmt(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, " "); }
+  function sum(n) { return fmt(n) + " " + t("som"); }
+  function show(id) { ["v-load", "v-msg", "v-pay", "v-card"].forEach(function (v) { $(v).hidden = v !== id; }); }
+  function botUrl() { return "https://t.me/" + ((S && S.bot) || BOT); }
+
+  function api(body) {
+    var ctl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 15000);
+    return fetch(API, {method: "POST", headers: {"Content-Type": "text/plain"}, body: JSON.stringify({pay: body}),
+                       signal: ctl ? ctl.signal : undefined})
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j._status = r.status; return j; }); })
+      .finally(function () { clearTimeout(timer); });
+  }
+
+  function message(ico, title, text, retry) {
+    $("msg-ico").textContent = ico; $("msg-title").textContent = title; $("msg-text").textContent = text;
+    $("msg-bot").textContent = t("openBot"); $("msg-bot").href = botUrl();
+    $("msg-retry").hidden = !retry; $("msg-retry").textContent = t("retry");
+    show("v-msg");
+  }
+
+  function texts() {
+    document.documentElement.lang = lang;
+    document.title = t("title") + " — Slayd Ol";
+    $("t-secure").textContent = t("secure"); $("t-title").textContent = t("title"); $("t-amount").textContent = t("amount");
+    $("t-som").textContent = t("som"); $("t-foot").textContent = t("foot"); $("t-card-title").textContent = t("cardTitle");
+    $("t-c1").textContent = t("c1"); $("t-c2").textContent = t("c2"); $("t-c2n").textContent = t("c2n"); $("t-c3").textContent = t("c3");
+    $("c-bot").textContent = t("toBot"); $("c-back").textContent = t("back"); $("t-f1").textContent = t("f1"); $("t-f2").textContent = t("f2");
+    Array.prototype.forEach.call(document.querySelectorAll("[data-copy]"), function (b) { b.textContent = t("copy"); });
+  }
+
+  function amount() { return parseInt(($("amt").value || "").replace(/\D/g, ""), 10) || 0; }
+  function setAmount(n) { $("amt").value = n ? fmt(n) : ""; mark(); $("err").textContent = ""; }
+  function mark() {
+    var a = amount();
+    Array.prototype.forEach.call($("chips").children, function (c) { c.classList.toggle("on", +c.dataset.a === a); });
+  }
+  function valid() {
+    var a = amount();
+    if (a < S.min || a > S.max) { $("err").textContent = t("errRange", {min: sum(S.min), max: sum(S.max)}); $("amt").focus(); return 0; }
+    $("err").textContent = ""; return a;
+  }
+
+  function chip(a, label, cls) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "chip" + (cls ? " " + cls : ""); b.dataset.a = a; b.textContent = label;
+    b.addEventListener("click", function () { setAmount(a); });
+    return b;
+  }
+
+  function method(key, cls, ico, title, sub, fn) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "m " + cls; b.dataset.m = key;
+    var d = document.createElement("span"); d.className = "dot"; d.textContent = ico; d.setAttribute("aria-hidden", "true");
+    var w = document.createElement("span"); w.textContent = title;
+    var s = document.createElement("small"); s.textContent = sub; w.appendChild(s);
+    var g = document.createElement("span"); g.className = "go"; g.textContent = "›"; g.setAttribute("aria-hidden", "true");
+    b.appendChild(d); b.appendChild(w); b.appendChild(g);
+    b.addEventListener("click", function () { fn(b, s, sub); });
+    return b;
+  }
+
+  function busy(on) { Array.prototype.forEach.call(document.querySelectorAll(".m"), function (b) { b.disabled = on; }); }
+
+  function pay(m) {
+    return function (btn, small, sub) {
+      var a = valid(); if (!a) return;
+      busy(true); small.textContent = t("wait");
+      api({op: "link", t: TOKEN, m: m, amount: a}).then(function (j) {
+        if (j.url) { location.href = j.url; return; }
+        fail(j);
+      }).catch(function () { $("err").textContent = t("errNet"); }).finally(function () {
+        setTimeout(function () { busy(false); small.textContent = sub; }, 1200);
+      });
+    };
+  }
+
+  function fail(j) {
+    if (j._status === 403) return expired();
+    if (j._status === 429) { $("err").textContent = t("errRate"); return; }
+    if (j.error === "amount") { $("err").textContent = t("errRange", {min: sum(j.min || S.min), max: sum(j.max || S.max)}); return; }
+    $("err").textContent = t("errNet");
+  }
+
+  function card(btn, small, sub) {
+    var a = valid(); if (!a) return;
+    busy(true); small.textContent = t("wait");
+    api({op: "card", t: TOKEN, amount: a}).then(function (j) {
+      if (!j.card) return fail(j);
+      $("c-num").textContent = j.card; $("c-holder").textContent = j.holder || ""; $("c-sum").textContent = fmt(j.amount);
+      $("c-bot").href = botUrl();
+      show("v-card"); window.scrollTo(0, 0);
+    }).catch(function () { $("err").textContent = t("errNet"); }).finally(function () { busy(false); small.textContent = sub; });
+  }
+
+  function expired() { message("⌛", t("oldTitle"), t("oldText"), false); }
+
+  function render() {
+    lang = S.lang === "ru" ? "ru" : (Q.get("l") === "ru" ? "ru" : "uz");
+    texts();
+    $("who").textContent = t("who", {name: S.name || "—", bal: sum(S.balance || 0)});
+    if (S.due > 0) { $("due").textContent = t("due", {sum: sum(S.due)}); $("due").hidden = false; }
+    var chips = $("chips"); chips.textContent = "";
+    var want = parseInt(Q.get("a") || "0", 10) || 0;
+    var need = Math.max(S.min, Math.ceil((S.due || 0) / 100) * 100);
+    if (S.due > 0) chips.appendChild(chip(need, t("dueChip", {sum: sum(need)}), "due"));
+    (S.amounts || []).forEach(function (a) { if (a >= S.min && a <= S.max && a !== need) chips.appendChild(chip(a, fmt(a))); });
+    var ms = $("methods"); ms.textContent = "";
+    if (S.click) ms.appendChild(method("click", "click", "C", t("click"), t("clickS"), pay("click")));
+    if (S.payme) ms.appendChild(method("payme", "payme", "P", t("payme"), t("paymeS"), pay("payme")));
+    if (S.card) ms.appendChild(method("card", "cardm", "💳", t("card"), t("cardS"), card));
+    if (!ms.children.length) return message("⚙️", t("noneTitle"), t("noneText"), false);
+    setAmount(want >= S.min && want <= S.max ? want : (S.due > 0 ? need : 0));
+    show("v-pay");
+  }
+
+  function load() {
+    show("v-load");
+    api({op: "load", t: TOKEN}).then(function (j) {
+      if (j.ok) { S = j; return render(); }
+      if (j._status === 403) return expired();
+      message("📡", t("netTitle"), t("errNet"), true);
+    }).catch(function () { message("📡", t("netTitle"), t("errNet"), true); });
+  }
+
+  $("amt").addEventListener("input", function () {
+    var a = amount(); $("amt").value = a ? fmt(a) : ""; mark(); $("err").textContent = "";
+  });
+  $("msg-retry").addEventListener("click", load);
+  $("c-back").addEventListener("click", function () { show("v-pay"); });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-copy]"), function (b) {
+    b.addEventListener("click", function () {
+      var text = $(b.dataset.copy).textContent.replace(/\s/g, "");
+      var done = function () { b.textContent = t("copied"); b.classList.add("ok"); setTimeout(function () { b.textContent = t("copy"); b.classList.remove("ok"); }, 1600); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () {});
+      else { var i = document.createElement("input"); i.value = text; document.body.appendChild(i); i.select(); try { document.execCommand("copy"); done(); } catch (e) {} i.remove(); }
+    });
+  });
+
+  texts();
+  if (!TOKEN) message("🔗", t("noTitle"), t("noText"), false); else load();
+})();
+</script>
+</body>
+</html>
